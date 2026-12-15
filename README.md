@@ -11,7 +11,7 @@ Across 250 synthetic shipments, total inventory value distortion was $29,719, wi
 ![Power BI Dashboard](https://raw.githubusercontent.com/DataInfamous/inventory-distortion-analysis/main/powerbi/dashboard_preview.png)
 
 ## Dataset
-> **Note:** All data in this project is synthetic and anonymized. It does not represent actual shipment records, SKUs, or operational data from any organization.
+> **Note:** All data in this project is synthetic. It does not represent actual shipment records, SKUs, or operational data from any organization.
 
 `data/inventory_distortion_synthetic.csv` contains 250 synthetic shipment records with 20 fields (see `data/data_dictionary.txt` for full definitions):
 
