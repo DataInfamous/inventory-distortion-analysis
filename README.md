@@ -26,6 +26,27 @@ The dataset contains synthetic shipment records including:
 - quantity discrepancies
 - financial distortion
 
+## Python Analysis
+`inventory_distortion_analysis.py` (and the matching `inventory_distortion_analysis.ipynb` notebook) loads the dataset from `data/` with pandas and:
+- checks data quality (row count, missing values, duplicate shipment IDs)
+- separates SSCC errors from the full dataset
+- aggregates distortion by error type and site type
+- estimates correction labor hours and cost at $30/hr
+- reproduces the Power BI visuals with matplotlib
+
+Run it from the repository root:
+```
+pip install pandas matplotlib
+python inventory_distortion_analysis.py
+```
+
+> Inventory distortion measures value mismatch on the books, not necessarily realized financial loss.
+
+## Repository Structure
+- `data/` synthetic dataset and data dictionary
+- `inventory_distortion_analysis.py` / `.ipynb` Python analysis
+- `powerbi/` Power BI dashboard and preview image
+
 ## Example Analysis
 The dataset can be used to:
 - quantify operational inventory distortion
