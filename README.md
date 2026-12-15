@@ -3,8 +3,8 @@ Operations analytics project modeling inventory distortion caused by SSCC mislab
 
 ## Headline finding
 
-Across 250 synthetic shipments, SSCC labeling errors produced
-$29,719 in inventory value distortion. Wrong-quantity errors alone
+Across 250 synthetic shipments, total inventory value distortion was
+$29,719, with $29,463 of it from SSCC labeling errors. Wrong-quantity errors alone
 account for 51% ($15,274). Estimated correction labor is only $246
 (about 8 hours), so the real cost of mislabeling is inventory that
 is wrong on the books, not the time spent fixing it.
