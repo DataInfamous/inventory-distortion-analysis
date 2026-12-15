@@ -107,3 +107,6 @@ To regenerate the dataset, run `python scripts/make_fake_data.py`. It writes `fa
 - Python (pandas)
 - Data visualization (Power BI)
 - Operational cost estimation
+- Survival analysis (Kaplan-Meier, log-rank test)
+- Cox proportional hazards regression, including the proportional hazards assumption check
+- Synthetic data simulation and parameter recovery
