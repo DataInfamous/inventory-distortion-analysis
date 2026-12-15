@@ -35,6 +35,29 @@ Wrong-quantity errors drive half the value distortion but are quick to fix. Wron
 | Financials | `unit_cost`, `initial_value`, `final_value`, `value_distortion`, `unreceived_value` |
 | Correction effort | `correction_minutes_est`, `labor_cost_est_at_$30hr` |
 
+### How the data was made
+The original 250-row dataset was generated with ChatGPT from specified assumptions about SSCC receiving errors. The code that produced it was not kept, so `scripts/generate_synthetic_shipments.py` is a reverse-engineered generator: its rules and parameters were inferred from the published rows. It is not the original source code.
+
+| Component | Recovery status |
+|---|---|
+| Dataset schema (20 fields) | Recovered |
+| Financial equations (values, distortion, labor cost) | Verified on all 250 rows |
+| Initial units = final received + overage | Verified on 249 of 250 rows |
+| Compliance hold = hazard flag × item mismatch | Verified on all 250 rows |
+| Error frequencies | Estimated from observed counts |
+| Quantity and correction-time distributions | Approximated |
+| Original random seed and generation code | Unknown |
+
+**Validation:** across 300 generated 250-row datasets, total distortion averaged $29,728 (90% between $24,963 and $35,269). The original dataset's $29,719 sits at the 52nd percentile, so the generator is consistent with the published data. Distortion per shipment for the two item-error types differs somewhat ($391 vs. $337 for Wrong Item + Qty, $187 vs. $214 for Wrong Item); those groups have only 18 and 38 original rows.
+
+The generator reproduces two quirks of the original on purpose: some Manual process-path rows carry SSCC error types, and some Correct rows carry small overages (about $256 of distortion in the original). They are artifacts of the synthetic data, not intended realism.
+
+To generate a new dataset of any size:
+
+```
+python scripts/generate_synthetic_shipments.py --n 10000 --seed 42
+```
+
 ## Python Analysis
 `inventory_distortion_analysis.py` (and the matching `inventory_distortion_analysis.ipynb` notebook) loads the dataset with pandas and:
 - checks data quality (row count, missing values, duplicate shipment IDs)
@@ -91,6 +114,7 @@ To regenerate the dataset, run `python scripts/make_fake_data.py`. It writes `fa
 - `inventory_distortion_analysis.py` and `.ipynb` Python analysis of shipment distortion
 - `survival_analysis.py` Kaplan-Meier and Cox parameter-recovery analysis
 - `scripts/make_fake_data.py` generator for the event-history dataset
+- `scripts/generate_synthetic_shipments.py` reverse-engineered generator for the shipment dataset
 - `figures/` survival analysis figures
 - `powerbi/` Power BI dashboard (.pbix) and preview image
 
