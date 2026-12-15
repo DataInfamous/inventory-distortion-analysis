@@ -52,9 +52,46 @@ python inventory_distortion_analysis.py
 
 > Inventory distortion measures value mismatch on the books, not necessarily realized financial loss.
 
+## Survival Analysis Extension: Parameter Recovery
+The shipment analysis measures how much distortion occurs. This extension asks a different question: how long do items stay in a pending research hold before they are resolved? It uses a separate, fully synthetic event-history dataset (`data/fake_pending_research.csv`, 17,000 items). It is not linked to the shipment data.
+
+The dataset is built by `scripts/make_fake_data.py` from fixed rules and a fixed random seed, so the true effects are known. That makes this a parameter-recovery test: does a Cox proportional hazards model recover the effects the generator put in, and does it avoid finding effects that are not there? The results describe the method, not real warehouse behavior.
+
+**Kaplan-Meier:** items with at least one reversal resolve faster (median 60.9 hours pending vs. 107.8 hours; log-rank p < 0.001).
+
+![Kaplan-Meier time to resolution by reversal status](figures/km_by_reversal.png)
+
+**Cox model:**
+
+| Factor | True HR | Estimated HR (95% CI) | True value recovered |
+|---|---|---|---|
+| At least one reversal | 1.69 | 1.75 (1.68 to 1.84) | Yes |
+| Incomplete history | 0.59 | 0.62 (0.51 to 0.77) | Yes |
+| Transfer intake | 1.00 (no effect) | 0.73 (0.49 to 1.08) | Yes |
+| Reversal intake | 1.00 (no effect) | 1.56 (0.97 to 2.52) | Yes |
+
+![Cox model parameter recovery](figures/cox_parameter_recovery.png)
+
+- The model recovers both real effects, and their confidence intervals contain the true values.
+- It does not find false effects for intake type: both intervals include 1. Reversal intake has only 22 records, so its point estimate is noisy even though the true effect is zero.
+- The true hazard ratios are 1.69 and 0.59, not exp(0.58) = 1.79. The generator speeds up a Weibull time with shape 0.9, and under a Weibull model that equals a hazard ratio of exp(0.58 × 0.9).
+- A Schoenfeld residual test finds no violation of the proportional hazards assumption (all p > 0.25).
+
+Run it from the repository root:
+
+```
+pip install pandas numpy matplotlib lifelines
+python survival_analysis.py
+```
+
+To regenerate the dataset, run `python scripts/make_fake_data.py`. It writes `fake_pending_research.csv` to the current folder and reproduces the file in `data/` exactly.
+
 ## Repository Structure
-- `data/` synthetic dataset and data dictionary
-- `inventory_distortion_analysis.py` and `.ipynb` Python analysis
+- `data/` synthetic shipment dataset, data dictionary, and synthetic event-history dataset
+- `inventory_distortion_analysis.py` and `.ipynb` Python analysis of shipment distortion
+- `survival_analysis.py` Kaplan-Meier and Cox parameter-recovery analysis
+- `scripts/make_fake_data.py` generator for the event-history dataset
+- `figures/` survival analysis figures
 - `powerbi/` Power BI dashboard (.pbix) and preview image
 
 ## Example Uses
