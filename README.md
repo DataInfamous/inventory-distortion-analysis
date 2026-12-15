@@ -1,6 +1,14 @@
 # inventory-distortion-analysis
 Operations analytics project modeling inventory distortion caused by SSCC mislabeling in automated receiving. Includes synthetic data set, python analysis, and Power BI dashboard quantifying correction cost and operational impact. 
 
+## Headline finding
+
+Across 250 synthetic shipments, SSCC labeling errors produced
+$29,719 in inventory value distortion. Wrong-quantity errors alone
+account for 51% ($15,274). Estimated correction labor is only $246
+(about 8 hours), so the real cost of mislabeling is inventory that
+is wrong on the books, not the time spent fixing it.
+
 ## Project Overview
 This project models inventory distortion caused by SSCC mislabeling during automated warehouse receiving.
 
