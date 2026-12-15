@@ -1,33 +1,31 @@
 # inventory-distortion-analysis
-Operations analytics project modeling inventory distortion caused by SSCC mislabeling in automated receiving. Includes synthetic data set, python analysis, and Power BI dashboard quantifying correction cost and operational impact. 
-
-## Headline finding
-
-Across 250 synthetic shipments, total inventory value distortion was
-$29,719, with $29,463 of it from SSCC labeling errors. Wrong-quantity errors alone
-account for 51% ($15,274). Estimated correction labor is only $246
-(about 8 hours), so the real cost of mislabeling is inventory that
-is wrong on the books, not the time spent fixing it.
+Operations analytics project modeling inventory distortion caused by SSCC mislabeling in automated receiving. Includes a synthetic dataset, Python analysis, and a Power BI dashboard quantifying correction cost and operational impact.
 
 ## Project Overview
 This project models inventory distortion caused by SSCC mislabeling during automated warehouse receiving.
+
+## Headline Finding
+Across 250 synthetic shipments, total inventory value distortion was $29,719, with $29,463 of it from SSCC labeling errors. Wrong-quantity errors alone account for 51% ($15,274). Estimated correction labor is only $246 (about 8 hours), so the real cost of mislabeling is inventory that is wrong on the books, not the time spent fixing it.
 
 ## Dashboard Preview
 ![Power BI Dashboard](https://raw.githubusercontent.com/DataInfamous/inventory-distortion-analysis/main/powerbi/dashboard_preview.png)
 
 ## Dataset
-> **Note:** All data in this project is synthetic and does not represent actual shipment records, SKUs, or operational data from any organization.
+> **Note:** All data in this project is synthetic and anonymized. It does not represent actual shipment records, SKUs, or operational data from any organization.
 
-The dataset contains synthetic shipment records including:
-- shipment_id
-- sku_id
-- site_type
-- error_type
-- quantity discrepancies
-- financial distortion
+`data/inventory_distortion_synthetic.csv` contains 250 synthetic shipment records with 20 fields (see `data/data_dictionary.txt` for full definitions):
+
+| Group | Fields |
+|---|---|
+| Identifiers | `shipment_id`, `sku_id` |
+| Context | `site_type`, `process_path`, `hazard_flag`, `compliance_hold` |
+| Error | `error_type`, `item_mismatch` |
+| Quantities | `initial_units`, `final_received`, `overaged_units`, `unfilled_units`, `unreceived_units` |
+| Financials | `unit_cost`, `initial_value`, `final_value`, `value_distortion`, `unreceived_value` |
+| Correction effort | `correction_minutes_est`, `labor_cost_est_at_$30hr` |
 
 ## Python Analysis
-`inventory_distortion_analysis.py` (and the matching `inventory_distortion_analysis.ipynb` notebook) loads the dataset from `data/` with pandas and:
+`inventory_distortion_analysis.py` (and the matching `inventory_distortion_analysis.ipynb` notebook) loads the dataset with pandas and:
 - checks data quality (row count, missing values, duplicate shipment IDs)
 - separates SSCC errors from the full dataset
 - aggregates distortion by error type and site type
@@ -35,6 +33,7 @@ The dataset contains synthetic shipment records including:
 - reproduces the Power BI visuals with matplotlib
 
 Run it from the repository root:
+
 ```
 pip install pandas matplotlib
 python inventory_distortion_analysis.py
@@ -44,13 +43,12 @@ python inventory_distortion_analysis.py
 
 ## Repository Structure
 - `data/` synthetic dataset and data dictionary
-- `inventory_distortion_analysis.py` / `.ipynb` Python analysis
-- `powerbi/` Power BI dashboard and preview image
+- `inventory_distortion_analysis.py` and `.ipynb` Python analysis
+- `powerbi/` Power BI dashboard (.pbix) and preview image
 
-## Example Analysis
-The dataset can be used to:
+## Example Uses
 - quantify operational inventory distortion
-- estimate financial loss caused by receiving errors
+- estimate the value mismatch caused by receiving errors
 - build dashboards in Power BI
 - perform analysis using Python and pandas
 
